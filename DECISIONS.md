@@ -799,7 +799,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 2. **GitHub stays the storage and distribution layer.** *"github also makes it easy to ensure you have it all, and up to date, and easily refresh it."* A commit hash proves a copy is complete, `git pull` fetches only what changed, and tags pin releases. These are the properties the v3.0 local resolver needs.
 3. **No copies of upstream data that already lives on GitHub.** *"we don't need to copy cvelistv5 because it is reliably in github, same for GHSA (github security advisories) and so on."* The registry links to the upstream repository. This drops the defensive mirror forks of decision 5 in the 2026-11-06 entry (#246, #263–#272). The "point at both" fallback copy (2026-11-14 corrections, governance ADR-004) remains for upstreams published only on websites.
 4. **Measure each domain exhaustively before committing it to git.** *"we should process domains one at a time and realy get EVERYTHING so we have a good sense of how big it is, how much change their is, and thus if it qualifies for it's own repo or not before we start shoving stuff into github and ballonning up the repos."*
-   - The crawl runs on the program's own crawl tooling, and its results stay in a local working store outside git.
+   - The crawl runs on the *experimental crawl tooling* (the program's code name for its crawler), and its results stay in a local working store outside git.
    - Each domain gets a measurement report covering:
      - hosts and documents;
      - the number of items with identifiers;
@@ -834,7 +834,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
      - notes.
    - **Timestamps per stage** (*"also last processed/crawled/etc. like date/timestamp"*): `crawled_at`, `changed_at`, `measured_at`, `reviewed_at`, `registry_updated_at` and `committed_at`. All are in UTC, and a blank means it never happened. Each host's re-crawl interval follows from how often it changes, so "what's overdue" is a filter on the file.
    - **The `status` column is the backlog:** `candidate`, `registered`, `scoped`, `crawled`, `measured`, `placed`, `committed`, `registry-only`, `infrastructure`, `out-of-scope`.
-   - **It is also the tooling map.** The crawl tooling reads its scope from the file and writes measurements back. `host → data_repo` is the lookup for any resolver redirect.
+   - **It is also the tooling map.** The experimental crawl tooling reads its scope from the file and writes measurements back. `host → data_repo` is the lookup for any resolver redirect.
    - **The registry stays authoritative for identity.** The index adds only what the registry does not hold: data location, measurement, subdomains, and domains not yet registered. That is consistent with ADR-010 ("no new registry fields").
    - **Issues remain for program-level work,** for example #536 and #537.
 
@@ -857,4 +857,4 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - Update `docs/reference/DATA-HOSTING-RULES.md` §3, `docs/reference/INFRASTRUCTURE.md`, `docs/project/V2-V3-PROGRAM.md` and `AGENTS.md`. The `AGENTS.md` change needs a review from a different vendor's agent.
 - Record the repository membership in `CSA-Internal-Governance/Charter/PROGRAMS.md`.
 - Close or rescope #246 and #263–#272.
-- Extend the crawl tooling for SecID: discovery, measurement report, extraction, classification with hosting tier, and registry PRs. It reads its scope from `index.csv` and writes measurements back.
+- Extend the experimental crawl tooling for SecID: discovery, measurement report, extraction, classification with hosting tier, and registry PRs. It reads its scope from `index.csv` and writes measurements back.
